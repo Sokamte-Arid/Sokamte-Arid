@@ -1,0 +1,239 @@
+import React, { useEffect, useState } from 'react'
+import { toast } from 'sonner';
+import ProductGrid from './ProductGrid';
+
+
+const selectedProduct = {
+    name : "Stylish Jacket",
+    price: 120000,
+    OriginalPrice: 150000,
+    Description: "This is an all in one colored printer that also has the wifi option that enables you to print from your phone",
+    Brand: "Fashion Brand",
+    Encre: "GI 490 noir, yellow, cyan, magenta",
+    size: ["A4", "A3"],
+    colors: ["Black", "red"],
+    images:[
+        {
+            url: "https://picsum.photos/500/500?random=1",
+            altText: "stylish jacket"
+        },
+        {
+            url: "https://picsum.photos/500/500?random=2",
+            altText: "stylish jacket 2"
+        },
+]
+}
+
+const similarProducts = [
+  {
+    _id: 1,
+    name: "Product 1",
+    price: 100,
+    images: [{url: "https://picsum.photos/500/500?random=11"}]
+  },
+  {
+    _id: 2,
+    name: "Product 2",
+    price: 100,
+    images: [{url: "https://picsum.photos/500/500?random=12"}]
+  },
+  {
+    _id: 3,
+    name: "Product 3",
+    price: 100,
+    images: [{url: "https://picsum.photos/500/500?random=13"}]
+  },
+  {
+    _id: 4,
+    name: "Product 4",
+    price: 100,
+    images: [{url: "https://picsum.photos/500/500?random=14"}]
+  },
+  
+];
+
+const ProductDetails = () => {
+
+  const [mainImage, setMainImage] = useState("");
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
+  const [quantity, setQuantity] = useState(1);
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+  
+
+  useEffect(() => {
+    if (selectedProduct?.images?.length > 0) {
+      setMainImage(selectedProduct.images[0].url);
+    }
+  }, []);
+  
+  const handleQuantityChange = (action) =>{
+    if(action === "plus") setQuantity((prev) => prev + 1);
+    if(action === "minus" && quantity > 1) setQuantity((prev) => prev - 1);
+  };
+
+  // You must select the color to be able to add to cart
+  const handleAddToCart = () => {
+    if(!selectedColor) {
+      toast.error("Please select color befor adding to cart", {
+        duration: 1000,
+      });
+      return;
+    }
+    setIsButtonDisabled(true);
+
+    setTimeout(() => {
+      toast.success("Product added to cart...", {
+        duration: 1000,
+      })
+      setIsButtonDisabled(false);
+    }, 500);
+  };
+  
+  return (
+    <div className='p-6'>
+      <div className='max-w-6xl mx-auto bg-white p-8 rounded'>
+        <div className='flex flex-col md:flex-row'>
+
+            {/* left thumbails */}
+            <div className='hidden md:flex flex-col space-y-4 mr-6'>
+              {selectedProduct.images.map((image, index) => (
+                <img
+                  key={index}
+                  src={image.url}
+                  alt={image.altText || `Thumbnail ${index}`}
+                  className={`w-20 h-20 object-cover rounded-lg cursor-pointer border
+                    ${mainImage === image.url ? "border-purple-600" : "border-gray-300"}
+                  `}
+                  onClick={() => setMainImage(image.url)}
+                />
+              ))}
+            </div>
+
+
+            {/* Main image  */}
+            <div className='md:w-1/2'>
+                <div className='mb-4 bottom-4'>
+                  <img src={mainImage}
+                  alt="Main product"
+                  className='w-full h-auto object-cover rounded-lg'
+                  onClick={() => setMainImage(image.url)} 
+                  />
+                </div>
+            </div>
+
+            {/* mobile version */}
+            <div className='md:hidden flex overflow-x-scroll space-x-4 mb-4'>
+              {selectedProduct.images.map((image, index) =>(
+                    <img key={index}
+                    src={image.url}
+                    alt={image.altText || `Thumbnail ${index}`}
+                    className={`w-20 h-20 object-cover rounded-lg cursor-pointer border
+                      ${mainImage === image.url ? "border-purple-600" : "border-gray-300"}
+                    `}
+                    onClick={() => setMainImage(image.url)} />
+                ))}
+            </div>
+
+            {/* Right side */}
+            <div  className='md:w-1/2 ml-4'>
+              <h1 className='text-2xl md:text-3xl font-semibold mb-2'>
+                Canon G3410
+              </h1>
+              <p className='text-lg text-red-600 mb-1 line-through font-semibold'>
+                {selectedProduct.OriginalPrice && `${selectedProduct.OriginalPrice} FCFA`}
+              </p>
+              <p className='text-xl mb-2 font-black'>
+                {selectedProduct.price} FCFA
+              </p>
+              <p className='text-gray-600 mb-4'>
+                {selectedProduct.Description}
+              </p>
+
+              <div className='mb-4'>
+                <p className='text-gray-700'>Color:</p>
+                <div className='flex gap-2 mt-2'>
+                  {selectedProduct.colors.map((color) => (
+                    <button key={color} 
+                    onClick={() => setSelectedColor(color)}
+                    className={`w-8 h-8 rounded-full border ${selectedColor === color ? 
+                      "border-4 border-purple-700" : "border-purple-300"}`}
+                    // the style below fetches the colors that has been labeled above or previously
+                    style={{ backgroundColor: color.toLocaleLowerCase(),
+                      filter: "brightness(0.5)",
+                     }}></button>
+                  ))}
+                </div>
+              </div>
+
+              {/* default sizes */}
+              <div className='mb-4'>
+                <p className='text-gray-700'>Print Size:</p>
+                <div className='flex gap-2 mt-2'>
+                  {selectedProduct.size.map((size) => (
+                    <button key={size}
+                    onClick={() => setSelectedSize(size)}
+                    className={`px-4 py-2 rounded border ${selectedSize === size ? "bg-purple-700 text-white" : "bg-white text-black"}`}
+                    >{size}</button>
+                  ))}
+                </div>
+              </div>
+
+              {/* working on quantity */}
+              <div className='mb-6'>
+                <p className='text-gray-700'>Quantity:</p>
+                <div className='flex items-center space-x-4 mt-2'>
+                  <button
+                  onClick={() => handleQuantityChange("minus")}
+                  className='px-2 py-1 bg-gray-200 rounded text-lg'>
+                    -
+                  </button>
+                  <span className='text-lg'>{quantity}</span>
+                  <button
+                  onClick={() => handleQuantityChange("plus")}
+                  className='px-2 py-1 bg-gray-200 rounded text-lg'>
+                    +
+                  </button>
+                </div>
+              </div>
+
+              {/* Add to cart */}
+              <button
+              onClick={handleAddToCart}
+              disabled={isButtonDisabled}
+              className={`
+                bg-black text-white py-2 px-6 rounded w-full mb-4 transition-all duration-300
+                ease-in-out hover:bg-purple-700 hover:text-white hover:font-bold`}>
+                  {isButtonDisabled ? "Adding..." : "Add to cart"}
+              </button>
+
+              <div className="mt-10 text-gray-700">
+                <h3 className="text-3xl font-bold mb-4">Characterisitcs</h3>
+                <table className='w-full text-left text-sm text-gray-600'>
+                  <tbody>
+                    <tr>
+                      <td className='py-1'>Brand</td>
+                      <td className='py-1'>{selectedProduct.Brand}</td>
+                    </tr>
+                    <tr>
+                      <td className='py-1'>Encre</td>
+                      <td className='py-1'>{selectedProduct.Encre}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+        </div>
+        <div className="mt-20">
+          <h2 className="text-2xl text-center font-medium mb-4">
+            You May Also Like
+          </h2>
+          <ProductGrid products={similarProducts} />
+        </div>
+
+      </div>
+    </div>
+  );
+};
+
+export default ProductDetails;
