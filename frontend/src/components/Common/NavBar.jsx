@@ -4,7 +4,7 @@ import {HiOutlineUser, HiOutlineShoppingBag, HiBars3BottomRight} from 'react-ico
 import {IoMdClose} from 'react-icons/io'
 import SearchBar from './SearchBar'
 import CartDrawer from '../Layout/CartDrawer'
-import logo from '../../assets/logo.png/'
+import logo from '../../assets/logo.png'
 // import NavDrawer from '../Layout/NavDrawer'
 import CartContents from "../Cart/CartContents";
 

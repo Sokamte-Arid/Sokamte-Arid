@@ -32,7 +32,7 @@ const MyOrdersPage = () => {
               image: "https://picsum.photos/500/500?random=26",
             },
           ],
-          totatPrice: 125,
+          totalPrice: 125,
           isPaid: true,
         },
       ];
@@ -86,7 +86,7 @@ const MyOrdersPage = () => {
                     {orders.orderitems.length}
                     </td>
                     <td className="py-2 px-2 sm:py-4 sm:px-4">
-                      {orders.totatPrice} FCFA
+                      {orders.totalPrice} FCFA
                     </td>
                     <td className="py-2 px-2 sm:py-4 sm:px-4">
                       <span className={`${orders.isPaid ? 

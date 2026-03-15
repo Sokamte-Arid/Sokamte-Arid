@@ -38,7 +38,7 @@ const App = () => {
             <Route path='checkout' element={<CheckOut />} />
             <Route path='order-confirmation-page' element={<OrderConfirmationPage />} />
             <Route path='order/:id' element={<OrderDetailsPage />} />
-            <Route path='/my-orders' element={<MyOrdersPage />} />
+            <Route path='my-orders' element={<MyOrdersPage />} />
           </Route>
           <Route path='/admin' element={<AdminLayout />}>
             <Route index element={<AdminHomePage />} />

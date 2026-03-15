@@ -12,7 +12,7 @@ const FeaturedCollection = () => {
                 <h2 className="text-lg font-semibold text-gray-700 mb-2">Comfort and Style</h2>
                 <h2 className="text-4xl lg:text-5xl font-bold mb-6">Made for everyday life</h2>
                 <p className="text-lg text-gray-600 mb-6">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam molestias minima odit nesciunt odio quas vel praesentium at. Et eum laudantium, dignissimos veritatis neque asperiores! Soluta, illo consequuntur! In?</p>
-                <Link to="/collections/>all" className='bg-black text-white px-6 py-4 
+                <Link to="/collections/all" className='bg-black text-white px-6 py-4 
                 rounded-lg text-lg hover:bg-purple-700 hover:font-bold'>Shop Now</Link>
             </div>
 

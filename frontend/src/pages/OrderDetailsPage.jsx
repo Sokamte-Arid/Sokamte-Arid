@@ -101,7 +101,7 @@ const OrderDetailsPage = () => {
                     </thead>
                     <tbody>
                         {orderDetails.orderItems.map((item) =>(
-                            <tr key={item.productId} className='bordre-b'>
+                            <tr key={item.productId} className='border-b'>
                                 <td className="py-2 px-4 flex items-center">
                                     <img src={item.image} alt={item.name} className='w-12 h-12 object-cover rounded-lg mr-4' />
                                     <Link to={`/product/${item.productId}`} className='text-blue-500 hover:underline'>

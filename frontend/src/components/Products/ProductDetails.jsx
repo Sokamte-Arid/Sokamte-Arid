@@ -131,7 +131,7 @@ const ProductDetails = () => {
                     className={`w-20 h-20 object-cover rounded-lg cursor-pointer border
                       ${mainImage === image.url ? "border-purple-600" : "border-gray-300"}
                     `}
-                    onClick={() => setMainImage(image.url)} />
+                    onClick={() => setMainImage(mainImage)} />
                 ))}
             </div>
 

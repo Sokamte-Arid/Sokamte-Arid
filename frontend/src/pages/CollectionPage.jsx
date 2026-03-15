@@ -23,15 +23,13 @@ const CollectionPage = () => {
   };
 
   useEffect(() => {
-    // to make sure the toggle closes if the user cliks outside
     document.addEventListener("mousedown", handleClickOutside);
+  
     return () => {
-      document.addEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
-
-    // clean event listener
-    document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+  
 
   // to populate the products
   useEffect(() => {

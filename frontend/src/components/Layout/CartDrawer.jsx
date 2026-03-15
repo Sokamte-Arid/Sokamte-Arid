@@ -9,7 +9,7 @@ const CartDrawer = ({drawerOpen, toggleCartDrawer}) => {
     const navigate = useNavigate()
     const handleCheckOut = () => {
       toggleCartDrawer();
-      navigate("/checkOut");
+      navigate("/checkout");
     };
     
 

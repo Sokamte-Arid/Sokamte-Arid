@@ -7,6 +7,7 @@ import ProductGrid from '../components/Products/ProductGrid'
 import FeaturedCollection from '../components/Products/FeaturedCollection'
 import FeaturesSection from '../components/Products/FeaturesSection'
 
+
 const placeholderProducts = [
   {
     _id: 6,
@@ -76,7 +77,6 @@ const Home = () => {
         <h2 className="text-2xl text-center font-bold mb-4">
           Other Gadgets
         </h2>
-        <ProductGrid products={placeholderProducts} />
       </div>
       <FeaturedCollection />
       <FeaturesSection />

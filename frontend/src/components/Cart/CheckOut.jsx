@@ -42,7 +42,7 @@ const CheckOut = () => {
     
     const handlePaymentSuccess = (details) => {
         console.log("Payment succesfull!", details);
-        navigate("/order-confrimation");
+        navigate("/order-confirmation-page");
     }
     
   return (
